@@ -4,6 +4,15 @@
 CREATE DATABASE CP3520_04;
 USE CP3520_04;
 
+-- Here we'll create a user that's able to access and use the database.
+-- While this wouldn't be a good idea for an actual program, it's something I wanted to put in place
+-- For running on other mySQL localhosts. It keeps me (and you) from needing to input our proper passwords in the
+-- php conn connection. If you'd rather use your own user login for grading though, this section can be removed
+-- and your login credentials can be added to login.php
+CREATE USER 'cp3520_user'@'localhost' IDENTIFIED BY 'projectpass';
+GRANT ALL PRIVILEGES ON CP3520_04.* TO 'cp3520_user'@'localhost';
+FLUSH PRIVILEGES;
+
 -- Create instructors table
 -- NOTE: For a real program you'd want to run the passwords through a hash function to encrypt them
 -- but for the sake of this project I'm going to leave them in plain text.
@@ -132,10 +141,4 @@ VALUES
 ('rejected', '2025-12-11 09:00:00', '2025-12-11 11:00:00', 104, 1, 329),
 ('complete', '2025-12-12 14:00:00', '2025-12-12 16:00:00', 105, 3, 3301);
 
-INSERT INTO bookingDecision(booking_ID, admin_ID, creationTimestamp, decisionTimestamp)
-VALUES
-(1, 1, '2025-12-06 09:00:00', '2025-12-06 09:10:00'),
-(2, 2, '2025-12-06 10:00:00', '2025-12-06 10:15:00'),
-(3, 3, '2025-12-06 11:00:00', '2025-12-06 11:20:00'),
-(4, 4, '2025-12-06 12:00:00', '2025-12-06 12:30:00'),
-(5, 5, '2025-12-06 13:00:00', '2025-12-06 13:25:00');
+
