@@ -36,9 +36,10 @@ if ($conn->connect_error) {
   <title>Create New Room</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body style="background-image: url(../images/bg_admin.gif); background-repeat: repeat;">
 <h1>Create New Room</h1>
-<a href="bookableRooms.php">back</a><br>
+<br>
+<a href="bookableRooms.php">Back</a><br>
 
 <?php
 if(isset($_GET['msg'])){
@@ -46,7 +47,7 @@ if(isset($_GET['msg'])){
 }
 ?>
 
-<hr>
+
 
 <form method="POST" action="createRoom.php">
   <label for="roomID">Room ID:</label>

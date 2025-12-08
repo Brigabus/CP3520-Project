@@ -49,9 +49,9 @@ $password = $accountInfo->password;
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<h1>Manage account</h1>
-<hr>
-<a href="landing.php">back</a>
+<h1>Manage account</h1><br>
+
+<a href="landing.php">Back</a>
 
 <h2>Change Password for <?php echo $firstName . " " . $lastName ?>:</h2>
 

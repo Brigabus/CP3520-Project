@@ -38,10 +38,10 @@ if ($conn->connect_error) {
   <title>Create New User</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body style="background-image: url(../images/bg_admin.gif); background-repeat: repeat;">
 <h1>Create New Account</h1>
-<hr>
-<a href="adminActions.php">back</a>
+<br>
+<a href="adminActions.php">Back</a>
 
 <h2>Specify User Details</h2>
 

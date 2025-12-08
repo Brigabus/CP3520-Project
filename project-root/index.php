@@ -8,6 +8,7 @@
 </head>
 
 <body>
+  
   <h1>Room Booking System</h1>
 
   <?php
@@ -16,6 +17,7 @@
   }
   ?>
 
+  
   <h2>Login</h2>
   <form action="login.php" method = "POST">
     <label for="role">Role:</label>
@@ -32,6 +34,7 @@
 
     <input type="submit" value="login">
   </form>
+  
 
 </body>
 </html>

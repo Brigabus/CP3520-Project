@@ -36,16 +36,15 @@ if ($conn->connect_error) {
   <title>Admin Actions</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body style="background-image: url(../images/bg_admin.gif); background-repeat: repeat;">
 
 <h1>Administrator Actions</h1>
 
-<form action="logout.php" method="post">
-  <button type="submit" style="position: absolute; right: 20px; top: 20px;">Logout</button>
-</form>
+<a href="logout.php" style="position: absolute; right: 20px; top: 20px; background: #4a8fc7; color: white;">Logout</a>
 
-<a href="landing.php">back</a>
-<hr>
+<br>
+<a href="landing.php">Back</a>
+<br>
 
 <h2>Available actions...</h2>
 <li>

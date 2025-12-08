@@ -46,29 +46,24 @@ $result = $stmt->get_result();
   <title>View User Accounts</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
-<form action="logout.php" method="post">
-  <button type="submit" style="position: absolute; right: 20px; top: 20px;">Logout</button>
-</form>
+<body style="background-image: url(../images/bg_admin.gif); background-repeat: repeat;">
 
 <h1>All Users</h1>
-<hr>
 <?php
 if(isset($_GET['cnmsg'])){
-  echo $_GET['cnmsg'];
+  echo '<h3>' . $_GET['cnmsg'] . '</h3>';
 }
 ?><br>
 
+<a href="logout.php" style="position: absolute; right: 20px; top: 20px; background: #4a8fc7; color: white;">Logout</a>
+
 <style>
-  a {
-    margin-right: 15px;
-  }
   table td, table th {
     padding: 5px;
   }
 </style>
 
-<a href="adminActions.php">back</a>
+<a href="adminActions.php">Back</a><br>
 
 <table border="1">
   <tr>

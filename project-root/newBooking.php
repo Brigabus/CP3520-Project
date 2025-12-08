@@ -52,8 +52,7 @@ if($_SESSION['role'] === "Instructor"){
 <body>
 <h1>Create New Booking</h1>
 <h2> <?php echo $firstName . ' ' . $lastName; ?></h2>
-<a href="bookings.php">back</a>
-<hr>
+<a href="bookings.php">Back</a>
 
 <h2>Create booking for which course?</h2>
 <form method="POST" action="newBooking2.php">

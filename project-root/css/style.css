@@ -1,0 +1,161 @@
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech&display=swap');
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #7bceff 0%, #4a8fc7 100%);
+    background-image: url(../images/bg.gif);
+    background-repeat: repeat;
+    min-height: 100vh;
+    justify-content: center;
+    position: center;
+}
+
+h1 {
+    font-family: 'Share Tech', 'Arial Narrow', Arial, sans-serif;
+    font-size: xx-large;
+    justify-content: center;
+    color: rgb(0, 0, 0);
+    max-width: auto;
+    margin: auto;
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    position: sticky;
+    display: flex;
+}
+
+.top-left{
+    justify-content: left;
+    align-items: left;
+    display: flex;
+    vertical-align: top;
+}
+
+.top-right{
+    justify-content: right;
+    align-items: right;
+    display: flex;
+    vertical-align: top;
+}
+
+button {
+    background: rgb(161, 241, 255);
+    border-radius: 50px;
+    padding: 10px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: bold;
+    font-size: large;
+    border-color: #4a8fc7;
+}
+
+.container {
+    background: white;
+    border-radius: 10px;
+    padding: 10px;
+    font-weight:bold;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    border-radius: 10px;
+    position: absolute;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.555);
+    left: 0; 
+    right: 0; 
+    margin-inline: auto; 
+    width: fit-content;
+    top: 20vh;
+    size: fit-content;
+}
+
+h2 {
+    font-family: 'Share Tech', 'Arial Narrow', Arial, sans-serif;
+    justify-content: center;
+    display: flex;
+    background: white;
+    border-radius: 10px;
+    padding: 10px;
+    size: fit-content;
+    left: 0; 
+    right: 0;
+    position: center;
+    margin-inline: auto;
+    width: fit-content;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.555);
+}
+
+li{
+    font-family: 'Share Tech', 'Arial Narrow', Arial, sans-serif;
+    font-size: larger;
+    color: black;
+    justify-content: center;
+    position: center;
+    margin-inline: auto;
+    width: fit-content;
+    list-style-type: none;
+}
+
+a{
+    background-color: rgb(101, 179, 199);
+    border-radius: 10px;
+    size: fit-content;
+    padding: 5px;
+    display: flex;
+    justify-content: center;
+    position: center;
+    margin-inline: auto;
+    width: fit-content;
+    color: white;
+    text-decoration: none;
+    font-family: 'Share Tech', 'Arial Narrow', Arial, sans-serif;
+    font-size: larger;
+    border: 1px solid #2f458d;
+}
+
+table {
+    font-family: 'Share Tech', 'Arial Narrow', Arial, sans-serif;
+    justify-content: center;
+    display: flex;
+    background: white;
+    border-radius: 10px;
+    padding: 10px;
+    size: fit-content;
+    left: 0; 
+    right: 0;
+    position: center;
+    margin-inline: auto;
+    width: fit-content;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.555);
+}
+
+form {
+    font-family: 'Share Tech', 'Arial Narrow', Arial, sans-serif;
+    justify-content: center;
+    display: flex;
+    background: white;
+    border-radius: 10px;
+    padding: 10px;
+    size: fit-content;
+    left: 0; 
+    right: 0;
+    position: center;
+    margin-inline: auto;
+    width: fit-content;
+    align-items: center;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.555);
+}
+
+h3{
+    font-family: 'Share Tech', 'Arial Narrow', Arial, sans-serif;
+    justify-content: center;
+    display: flex;
+    background: white;
+    border-radius: 10px;
+    padding: 10px;
+    size: fit-content;
+    left: 0; 
+    right: 0;
+    position: center;
+    margin-inline: auto;
+    width: fit-content;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.555);
+    color: rgb(0, 89, 255);
+}

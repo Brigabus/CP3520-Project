@@ -48,44 +48,45 @@ $result = $conn->query($sql);
 </head>
 <body>
 
-<form action="logout.php" method="post">
+<!-- <form action="logout.php" method="post">
   <button type="submit" style="position: absolute; right: 20px; top: 20px;">Logout</button>
-</form>
+</form> -->
 
-<hr>
+<a href="logout.php" style="position: absolute; right: 20px; top: 20px; background: #4a8fc7; color: white;">Logout</a>
+
 <h1>Current Bookings:</h1>
 
 
 <?php
 if(isset($_GET['nbmsg'])){
-  echo $_GET['nbmsg'];
+  echo '<h3>' . $_GET['nbmsg'] . '</h3>';
 }
-?>
+?><br>
 
 
 <style>
-  a {
-    margin-right: 15px;
-  }
   table td, table th {
     padding: 5px;
   }
 </style>
 <br>
-<a href="landing.php">back</a>
+<a href="landing.php">Back</a>
+<br>
 <?php
 if($role === 'Instructor'){
   echo '<a href="myBookings.php">My Bookings</a>';
 }
 ?>
+<br>
 <?php
 if($role === 'Administrator'){
-  echo '<a href="newBooking3.php">Create Booking</a>';
-  echo '<a href="allBookings.php">Admin Bookings View</a>';
+  echo '<a href="newBooking3.php">Create Booking</a><br>';
+  echo '<a href="allBookings.php">Admin Bookings View</a><br>';
 }else{
   echo '<a href="newBooking.php">Create Booking</a>';
 }
 ?>
+<br>
 
 <table border="1">
   <tr>

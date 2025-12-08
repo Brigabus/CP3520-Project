@@ -47,8 +47,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !isset($_POST['course_ID'])){
 <h1>Create New Booking</h1>
 <h2> <?php echo $_SESSION['firstName'] . ' ' . $_SESSION['lastName']; ?></h2>
 
-<a href="bookings.php">cancel booking creation</a>
-<hr>
+<a href="bookings.php">Cancel Booking Creation</a>
+<br>
 <h2>New booking for <?php echo $courseName . " " . $course_ID ?>:</h2>
 
 <form method="POST" action="createBooking.php">

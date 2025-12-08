@@ -62,30 +62,25 @@ $result = $stmt->get_result();
   <title>Admin Bookings View</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
-<form action="logout.php" method="post">
-  <button type="submit" style="position: absolute; right: 20px; top: 20px;">Logout</button>
-</form>
+<body style="background-image: url(../images/bg_admin.gif); background-repeat: repeat;">
+<a href="logout.php" style="position: absolute; right: 20px; top: 20px; background: #4a8fc7; color: white;">Logout</a>
 
 <h1>All Bookings</h1>
-<hr>
+
 <?php
 if(isset($_GET['cnmsg'])){
-  echo $_GET['cnmsg'];
+  echo '<h3>' . $_GET['cnmsg'] . '</h3>';
 }
 ?><br>
 
 <style>
-  a {
-    margin-right: 15px;
-  }
   table td, table th {
     padding: 5px;
   }
 </style>
 
-<a href="bookings.php">back</a>
-<a href="newBooking3.php">Create Booking</a>
+<a href="bookings.php">Back</a><br>
+<a href="newBooking3.php">Create Booking</a><br>
 
 <table border="1">
   <tr>

@@ -46,17 +46,15 @@ if($table === 'administrators'){
 <head>
   <meta charset="utf-8">
   <title>Room Booking System - Home</title>
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="./css/style.css">
 </head>
 <body>
 
 <h1>Room Booking System - Home</h1>
 
-<form action="logout.php" method="post">
-  <button type="submit" style="position: absolute; right: 20px; top: 20px;">Logout</button>
-</form>
+<a href="logout.php" style="position: absolute; right: 20px; top: 20px; background: #4a8fc7; color: white;">Logout</a>
 
-<hr>
+<!-- There was a <hr> here. Don't know what it was there for but marking where it was incase it breaks something. -Morgan -->
 
 <h2>Welcome, <?php echo $role . ": " . $row->firstName . " " . $row->lastName;?></h2>
 

@@ -103,100 +103,104 @@ $result = $conn->query($sql);
 </head>
 <body>
 
-<form action="logout.php" method="post">
-  <button type="submit" style="position: absolute; right: 20px; top: 20px;">Logout</button>
-</form>
-
-<hr>
-<h1>Bookable Rooms:</h1>
+  <!--<hr>-->
+  <h1>Bookable Rooms:</h1>
 <?php
 if(isset($_GET['msg'])){
-  echo $_GET['msg'];
+  echo '<h3>' . $_GET['msg'] . '</h3>';
 }
 ?><br>
 
-<?php echo '<h2>' . $filterMessage . '</h2>'; ?>
+  <a href="logout.php" style="position: absolute; right: 20px; top: 20px; background: #4a8fc7; color: white;">Logout</a>
 
-
-<style>
-  a {
-    margin-right: 15px;
+  <?php 
+  if($filterMessage != ""){
+    echo '<h2>' . $filterMessage . '</h2>';
   }
-  table td, table th {
-    padding: 5px;
-  }
-</style>
-<br>
-<a href="landing.php">back</a>
-<?php
-if($role === 'Administrator'){
-  echo '<a href="newBooking3.php">Create Booking</a>';
-  echo '<a href="newRoom.php">Create Room</a>';
-  echo '<a href="allBookings.php">View All Bookings</a>';
-}else{
-  echo '<a href="newBooking.php">Create Booking</a>';
-}
-?>
-
-<table border="1">
-  <tr>
-    <th>Room Number</th>
-    <th>Location</th>
-    <th>Available Technologies</th>
-    <th>Capacity</th>
-    <th>Possible Courses</th>
-  </tr>
-
-  <?php while($row = $result->fetch_object()){
-    echo '<tr>';
-    echo '<td>' . $row->room_ID . '</td>';
-    echo '<td>' . $row->location . '</td>';
-    echo '<td>' . $row->techName . '</td>';
-    echo '<td>' . $row->capacity . '</td>';
-    echo '<td>' . ($row->possibleCourses ?? '-') . '</td>';
-
-    if($_SESSION['role'] === "Administrator"){
-      echo '<td>
-            <form method="POST" action="modifyRoom.php">
-                <input type="hidden" name="roomToUpdate" value="' . $row->room_ID . '">
-                <input type="submit" value="Modify Room">
-            </form>
-          </td>';
-    }
-    echo '</tr>';
-  };
   ?>
-</table><br>
 
-Filter by...<br>
-<form method="POST" action="bookableRooms.php">
-  <input type="submit" value="Reset Filters">
-</form><br>
 
-<form method="POST" action="bookableRooms.php">
-  <label for="techFilter">Available Technology:</label>
-  <select name="techFilter" id="techFilter">
-    <?php
-    $techs = $conn->query("SELECT * FROM technologies");
-    while($row = $techs->fetch_object()){
-      echo "<option value='" . $row->tech_ID . "'>" . $row->name . "</option>";
+  <style>
+    table td, table th {
+      padding: 5px;
     }
+  </style>
+  <br>
+
+  <a href="landing.php">Back</a>
+  <br>
+  <?php
+  if($role === 'Administrator'){
+    echo '<a href="newBooking3.php">Create Booking</a><br>';
+    echo '<a href="newRoom.php">Create Room</a><br>';
+    echo '<a href="allBookings.php">View All Bookings</a>';
+  }else{
+    echo '<a href="newBooking.php">Create Booking</a>';
+  }
+  ?>
+  <br>
+
+  <table border="1">
+    <tr>
+      <th>Room Number</th>
+      <th>Location</th>
+      <th>Available Technologies</th>
+      <th>Capacity</th>
+      <th>Possible Courses</th>
+    </tr>
+
+    <?php while($row = $result->fetch_object()){
+      echo '<tr>';
+      echo '<td>' . $row->room_ID . '</td>';
+      echo '<td>' . $row->location . '</td>';
+      echo '<td>' . $row->techName . '</td>';
+      echo '<td>' . $row->capacity . '</td>';
+      echo '<td>' . ($row->possibleCourses ?? '-') . '</td>';
+
+      if($_SESSION['role'] === "Administrator"){
+        echo '<td>
+              <form method="POST" action="modifyRoom.php">
+                  <input type="hidden" name="roomToUpdate" value="' . $row->room_ID . '">
+                  <input type="submit" value="Modify Room">
+              </form>
+            </td>';
+      }
+      echo '</tr>';
+    };
     ?>
-  </select>
-  <input type="submit" value="Show Rooms">
-</form>
+  </table><br>
 
-<form method="POST" action="bookableRooms.php">
-  <label for="filterOP">Capacity:</label>
-  <select name="filterOP" id="filterOP">
-    <option value="=">Equal to...</option>
-    <option value=">">Greater than...</option>
-    <option value="<">Less than...</option>
-  </select>
-  <input type="number" name="capFilter" style="width: 60px;" required>
-  <input type="submit" value="Show Rooms">
-</form>
+  <h2>Filter by...<br></h2>
 
+  
+
+  <form method="POST" action="bookableRooms.php">
+    <label for="techFilter">Available Technology:</label>
+    <select name="techFilter" id="techFilter">
+      <?php
+      $techs = $conn->query("SELECT * FROM technologies");
+      while($row = $techs->fetch_object()){
+        echo "<option value='" . $row->tech_ID . "'>" . $row->name . "</option>";
+      }
+      ?>
+    </select>
+    <input type="submit" value="Show Rooms">
+  </form>
+
+  <form method="POST" action="bookableRooms.php">
+    <label for="filterOP">Capacity:</label>
+    <select name="filterOP" id="filterOP">
+      <option value="=">Equal to...</option>
+      <option value=">">Greater than...</option>
+      <option value="<">Less than...</option>
+    </select>
+    <input type="number" name="capFilter" style="width: 60px;" required>
+    <input type="submit" value="Show Rooms">
+  </form>
+    
+  <br><form method="POST" action="bookableRooms.php">
+    <input type="submit" value="Reset Filters">
+  </form>
 
 
 </body>
